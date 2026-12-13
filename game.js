@@ -22,13 +22,13 @@ function refresh(){
   $('hint').textContent=isRoom?'Tap an organelle to swim and harvest':pairing?'Select a second mature cell':'Drag to pan · Tap a cell to inspect';
   $('legend').hidden=isRoom;$('back').hidden=!isRoom;document.querySelector('.tools').hidden=isRoom;
   $('scale').textContent=isRoom?'ROOM VIEW':Math.round(cam.z*100)+'%';
-  $('count').textContent=s.cells.length+' / '+capacity+' CELLS';
+  $('count').textContent=s.cells.length+' / '+capacity+' CELLS'+(s.clutch?.length?' · '+s.clutch.map(o=>o.genome.name+' hatches in '+o.timer+' cycles').join(', '):'');
   const ins=$('inspector');ins.replaceChildren();
   // Names and traits come from the local culture, so insert their text through DOM APIs.
   ins.innerHTML='<div class="portrait"><canvas></canvas></div><div class="kicker"></div><div class="namebar"><h2></h2></div><div class="sub"></div><div class="traits"></div><div class="proteins"><div class="strandList"></div><p class="strandDetail" aria-live="polite"></p></div><div class="metrics"><small>CULTURE NUTRIENTS</small><strong></strong></div><div class="buttons"></div>';
   ins.querySelector('.kicker').textContent='SPECIMEN '+String(c.id).padStart(3,'0')+'   /   GEN '+String(c.gen).padStart(2,'0');
   ins.querySelector('h2').textContent=c.name;
-  const lineage=c.parents.map(id=>s.cells.find(v=>v.id===id).name).join(' × ');
+  const lineage=c.wildParents?.join(' × ')||c.parents.map(id=>s.cells.find(v=>v.id===id).name).join(' × ');
   ins.querySelector('.sub').textContent=CELL_CLASSES[c.genes[0]].name+' · '+(lineage||'Founder lineage')+' · '+(mature(s,c)?'Mature':'Juvenile');
   for(const g of c.genes){const tag=document.createElement('span');tag.className='gene';tag.textContent=TYPES[g].label;tag.style.color=TYPES[g].color;ins.querySelector('.traits').append(tag)}
   const strands=ins.querySelector('.strandList'),detail=ins.querySelector('.strandDetail');
@@ -36,7 +36,7 @@ function refresh(){
     inspectedProtein=id;
     for(const item of strands.children)item.setAttribute('aria-pressed',String(item.dataset.id===id));
     const protein=PROTEINS[id],record=c.proteins.find(p=>p.id===id);
-    detail.textContent=protein?protein.description+' '+record.source+'.':'Select a strand to inspect its ability.';
+    detail.textContent=protein?protein.description+' '+compartment(c,record)+' strand · '+record.source+'.':'Select a strand to inspect its ability.';
   }
   for(const {id} of c.proteins){
     const protein=PROTEINS[id],el=button(protein.name,()=>inspect(inspectedProtein===id?null:id));
@@ -57,7 +57,8 @@ function refresh(){
       const child=breed(s,a,c);s.food-=3;pairing=null;select(child,true);
     },true,!ok),button('Cancel pairing',()=>{pairing=null;refresh()}));
   }else{
-    actions.append(button(s.trial?'Resume challenge route':'Take challenge route',openTrial,true));
+    actions.append(button(s.nursery?'Resume egg nursery':'Enter egg nursery',()=>openNursery(false),true),button('Practice room',()=>openNursery(true)));
+    actions.append(button(s.trial?'Resume challenge route':'Take challenge route',openTrial));
     actions.append(button('Visit feeding room  ↗',()=>{mode='room';swim={x:0,y:0};target=null;refresh()}));
     const label=s.cells.length>=capacity?'Culture at capacity':!mature(s,c)?'Matures in '+(2-(s.cycle-c.born))+' cycles':c.paired===s.cycle?'Paired this cycle':s.food<3?'Pairing needs 3 nutrients':'Pair this cell · 3 nutrients';
     actions.append(button(label,()=>{pairing=c.id;refresh()},false,!ready(s,c)||s.food<3||s.cells.length>=capacity));
@@ -145,7 +146,7 @@ function room(p,w,h,t,dt){
   if(target){p.strokeStyle='#d6e89288';p.lineWidth=.008;p.setLineDash([.02,.03]);p.beginPath();p.moveTo(swim.x,swim.y);p.lineTo(target.x,target.y);p.stroke();p.setLineDash([])}
   drawSpec(p,c,swim.x,swim.y,.21,reducedMotion.matches?0:t);p.restore();
 }
-function frame(t){if($('trial').open){animateBattle(reducedMotion.matches?0:t);last=t;requestAnimationFrame(frame);return}if(portraitCanvas)portrait(portraitCanvas,cell(),true,reducedMotion.matches?0:t);const [p,w,h]=prepareCanvas(dish);backdrop(p,w,h,t);if(mode==='map')map(p,w,h,t);else room(p,w,h,t,Math.min(80,t-last));last=t;requestAnimationFrame(frame)}
+function frame(t){if($('nurseryDialog').open){drawNurseryPortraits(reducedMotion.matches?0:t);last=t;requestAnimationFrame(frame);return}if($('trial').open){animateBattle(reducedMotion.matches?0:t);last=t;requestAnimationFrame(frame);return}if(portraitCanvas)portrait(portraitCanvas,cell(),true,reducedMotion.matches?0:t);const [p,w,h]=prepareCanvas(dish);backdrop(p,w,h,t);if(mode==='map')map(p,w,h,t);else room(p,w,h,t,Math.min(80,t-last));last=t;requestAnimationFrame(frame)}
 let drag=null;
 dish.onpointerdown=e=>{if(drag)return;dish.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,moved:false}};
 dish.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;
@@ -165,4 +166,5 @@ dish.onkeydown=e=>{
 };
 window.addEventListener('resize',()=>{const cv=document.querySelector('.portrait canvas');if(cv)portrait(cv,cell(),true)});
 $('trial').addEventListener('close',refresh);
+$('nurseryDialog').addEventListener('close',()=>{rehearsing=null;refresh()});
 refresh();requestAnimationFrame(frame);

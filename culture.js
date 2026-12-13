@@ -24,6 +24,14 @@ function allowed(s,a,b){return a.id!==b.id&&ready(s,a)&&ready(s,b)&&s.cells.leng
 function organs(c){
   return c.genes.flatMap((g,i)=>Array.from({length:g==='lobe'?3:g==='cilia'?2:1},(_,j)=>({gene:g,key:g+j,angle:i*2.399+j*2.15+c.seed*.41})));
 }
+function broodPosition(s,mx,my,seed){
+  let x,y;
+  for(let i=0;;i++){
+    const angle=seed+i*2.39996, radius=55+12*Math.sqrt(i)*3;
+    x=mx+Math.cos(angle)*radius;y=my+Math.sin(angle)*radius;
+    if(s.cells.every(c=>Math.hypot(c.x-x,c.y-y)>101))return {x,y};
+  }
+}
 function breed(s,a,b){
   if(!allowed(s,a,b))return;
   const pick=c=>c.genes[Math.floor(Math.random()*c.genes.length)];
@@ -41,12 +49,7 @@ function breed(s,a,b){
   let name=starts[seed%10]+ends[Math.floor(seed/10)%10];
   if(s.cells.some(c=>c.name===name))name+=' '+id;
   const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-  let x,y;
-  for(let i=0;;i++){
-    const angle=seed+i*2.39996, radius=55+12*Math.sqrt(i)*3;
-    x=mx+Math.cos(angle)*radius;y=my+Math.sin(angle)*radius;
-    if(s.cells.every(c=>Math.hypot(c.x-x,c.y-y)>101))break;
-  }
+  const {x,y}=broodPosition(s,mx,my,seed);
   a.paired=b.paired=s.cycle;
   const child={id,name,x,y,genes,seed,gen,born:s.cycle,paired:0,parents:[a.id,b.id],proteins:inheritProteins(a,b),harvest:{}};
   s.cells.push(child);note(s,a.name+' × '+b.name+' produced '+name+(mutation?', which'+mutation:'')+'.');
@@ -55,6 +58,7 @@ function breed(s,a,b){
 }
 function cycle(s){
   s.cycle++;note(s,'Organelles replenished for cycle '+s.cycle+'.');
+  incubate(s);
   const pairs=[];
   for(const a of s.cells)for(const b of s.cells)if(a.id<b.id&&allowed(s,a,b)&&Math.hypot(a.x-b.x,a.y-b.y)<250)pairs.push([a,b]);
   if(pairs.length&&Math.random()<.55)breed(s,...pairs[Math.floor(Math.random()*pairs.length)]);

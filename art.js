@@ -68,11 +68,12 @@ function specimen(c){
 function rebound(t){const phase=((t%2)+2)%2;return 1-2*Math.abs(phase-1)}
 function paintStrands(ctx,c,time,highlight){
   const {head,body}=anatomy(c);
-  c.proteins.forEach(({id},index)=>{
-    const protein=PROTEINS[id],active=protein.kind==='Active',part=active?head:body;
+  c.proteins.forEach((record,index)=>{
+    const id=record.id;
+    const protein=PROTEINS[id],active=protein.kind==='Active',inHead=compartment(c,record)==='head',part=inHead?head:body;
     const k=Object.keys(PROTEINS).indexOf(id)+1,phase=(c.seed%59)+k*1.73;
     const x=part.x+rebound(time*(.00016+k*.000007)+phase)*part.rx*.47;
-    const y=part.y+(active?2:0)+rebound(time*.00021+phase*.77)*part.ry*(active?.25:.57);
+    const y=part.y+(inHead?2:0)+rebound(time*.00021+phase*.77)*part.ry*(inHead?.25:.57);
     ctx.save();ctx.translate(x,y);ctx.rotate(.6*Math.sin(phase+time*.00065));
     ctx.globalAlpha=highlight&&highlight!==id?.30:1;ctx.lineCap='round';ctx.lineJoin='round';
     ctx.beginPath();

@@ -93,7 +93,7 @@ function renderTrial(){
     add('Step →',()=>turn('right'),room.pos===6||room.pos+1===room.rival);
     add('Bite',()=>turn('bite'),d!==1);add('Eat pearl',()=>turn('eat'),!room.pearls.includes(room.pos));
     const range={ram:1,lance:3,siphon:2,hook:6};
-    for(const {id} of actor.proteins.filter(p=>PROTEINS[p.id].kind==='Active'))add(PROTEINS[id].name,()=>turn(id),d>range[id]);
+    for(const {id} of actor.proteins.filter(p=>p.id in range))add(PROTEINS[id].name,()=>turn(id),d>range[id]);
     $('trialHint').textContent='Take one action per turn. '+(d===1?'The rival is close enough to bite.':room.foe==='hook'&&room.turn%2===0?'The hookworm is winding up its hook.':'The rival will approach or feed.');
   }else if(run.phase==='fork'){
     $('trialHint').textContent='Carry your health forward. Defeat a wild cell to bring its strand home.';

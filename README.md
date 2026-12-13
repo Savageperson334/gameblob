@@ -12,6 +12,14 @@ Drag to pan. Scroll or use the zoom buttons to change magnification. The centre 
 
 ## Cells and proteins
 
-Grazers, Skimmers and Bulwarks have distinct head and body shapes. Each active ability is a moving protein in the head and each passive is a strand in the body. Select a protein in the inspector to see its effect and origin. A child inherits an active and passive independently, with a chance to carry a second of each. Older cultures receive starter strands when opened.
+Grazers, Skimmers and Bulwarks have distinct head and body shapes. Each learned ability has a moving protein strand. Founders express active strands in the head and passive strands in the body. Wild strands can take either position and their offspring inherit that placement. Select a protein in the inspector to see its effect and origin. A child inherits an active and passive independently, with a chance to carry a second of each. Older cultures receive starter strands when opened.
 
 Take one cell through the challenge route. Clear the entry chamber, choose a wild opponent and bring its ability back to breed. A repeat victory over the same strain awards nutrients. Escape pauses the route, and Retreat returns your cell home.
+
+## The egg nursery
+
+Choose **Enter egg nursery** to send the selected cell into a five-by-four battle room. Select a tile, then choose an action. Each round resolves your move, the thief, the scavenger, any free hatchling, and the egg clock. The board shows the rivals’ current intentions. Grab the egg and leave through the striped pore, or defeat both adults for a choice of rewards.
+
+Objects keep their identity in a stomach, on a tile and when thrown. Pickpocket takes the front object from a stomach. Gag Reflex throws that object at a biter. Shells hurt on impact, pearls feed scavengers, and a shed skin can draw the scavenger to its carrier. A loose Spit strand works immediately and becomes inheritable when its bearer returns successfully.
+
+A rescued egg finishes its countdown in the culture and hatches with its wild traits. Hatchlings can practice immediately and breed after two more cycles. Practice runs use the same encounter rules and never spend culture resources or bank rewards. Pausing a real expedition preserves the room across reloads.
