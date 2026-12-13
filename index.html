@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#191c19"><title>Gameblob · The culture dish</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">✣</span> GAMEBLOB</div><span class="edition">CULTURE SIMULATOR</span><button id="help" class="quiet">Field guide <b>?</b></button></header>
+<main>
+<div class="mast"><div><div class="eyebrow"><i></i> LIVE CULTURE &nbsp;/&nbsp; DISH 001</div><h1>The culture dish<span>.</span></h1></div><div class="turn"><div><small>CYCLE</small><strong id="cycle"></strong></div><button id="advance">Advance cycle <span>→</span></button></div></div>
+<section class="bench">
+<div class="scope"><div class="rail"><strong id="viewname">Culture overview</strong><span id="scopeInfo"></span></div><div class="field"><canvas id="dish" aria-label="Interactive culture map. Select cells by tapping them or using the specimen list below." tabindex="0"></canvas><div class="legend" id="legend"><i></i> Selected cell</div><button id="back" hidden>← Culture dish</button><div class="tools"><button aria-label="Zoom out" id="minus">−</button><button id="home" aria-label="Center on selected cell">⌖</button><button aria-label="Zoom in" id="plus">+</button></div></div><div class="rail foot"><span id="hint">Drag to pan · Tap a cell to inspect</span><span id="scale"></span></div></div>
+<aside><div class="rail"><strong>Specimen inspector</strong><span class="light"></span></div><div id="inspector"></div></aside>
+</section>
+<section class="bottom"><div class="listhead"><h2>Culture register</h2><span id="count"></span></div><div id="register"></div></section>
+<section class="log"><h2>Field notes</h2><ol id="events" aria-live="polite"></ol></section>
+</main><dialog id="guide"><h2>Field guide</h2><p>Your first challenge is to breed a cell with all three organelle types in a single room.</p><p><b>Explore.</b> Tap a specimen, then enter its room. Tap an organelle to send your swimmer there and collect nutrients. Each organelle replenishes at the next cycle.</p><p><b>Breed.</b> Spend 3 nutrients to pair two mature cells. Young inherit structures from both parents and can gain or lose one through mutation. Offspring mature after two cycles. Each parent can breed once per cycle.</p><p><b>Observe.</b> Advance cycles to grow the culture. Neighbouring mature cells may breed on their own. The dish supports up to 48 cells. Your culture saves on this device.</p><button id="closeGuide">Back to culture</button></dialog>
+<script src="culture.js"></script><script src="art.js"></script><script src="game.js"></script></body></html>
