@@ -11,9 +11,11 @@ const founders = [
 ];
 const capacity = 48;
 function newCulture(){
-  return {cycle:1,food:4,focus:1,goal:false,notes:['001 · Eight founder cells introduced into the dish.'],cells:founders.map(([name,x,y,gene,seed],i)=>({
+  const culture = {cycle:1,food:4,focus:1,goal:false,notes:['001 · Eight founder cells introduced into the dish.'],cells:founders.map(([name,x,y,gene,seed],i)=>({
     id:i+1,name,x,y,genes:[gene],seed,gen:0,born:-2,paired:0,parents:[],harvest:{}
   }))};
+  culture.cells.forEach(giveStarterProteins);
+  return culture;
 }
 function note(s,msg){s.notes.unshift(String(s.cycle).padStart(3,'0')+' · '+msg);s.notes.length=Math.min(8,s.notes.length)}
 function mature(s,c){return s.cycle-c.born>=2}
@@ -46,7 +48,7 @@ function breed(s,a,b){
     if(s.cells.every(c=>Math.hypot(c.x-x,c.y-y)>101))break;
   }
   a.paired=b.paired=s.cycle;
-  const child={id,name,x,y,genes,seed,gen,born:s.cycle,paired:0,parents:[a.id,b.id],harvest:{}};
+  const child={id,name,x,y,genes,seed,gen,born:s.cycle,paired:0,parents:[a.id,b.id],proteins:inheritProteins(a,b),harvest:{}};
   s.cells.push(child);note(s,a.name+' × '+b.name+' produced '+name+(mutation?', which'+mutation:'')+'.');
   if(genes.length===3&&!s.goal){s.goal=true;note(s,'Culture milestone · '+name+' carries all three organelle types.')}
   return child;
