@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#191c19"><title>Gameblob · The culture dish</title><link rel="stylesheet" href="style.css"></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111d1b"><title>Gameblob · Free swim</title>
+<link rel="stylesheet" href="swim.css">
+</head>
 <body>
-<header><div class="brand"><span class="mark" aria-hidden="true">✣</span> GAMEBLOB</div><span class="edition">CULTURE SIMULATOR</span><button id="help" class="quiet">Field guide <b>?</b></button></header>
+<header><div class="brand"><i aria-hidden="true">✣</i> GAMEBLOB</div><span class="mode">FREE SWIM</span><button id="guide" type="button">Controls <kbd>?</kbd></button></header>
 <main>
-<div class="mast"><div><div class="eyebrow"><i></i> LIVE CULTURE &nbsp;/&nbsp; DISH 001</div><h1>The culture dish<span>.</span></h1></div><div class="turn"><div><small>CYCLE</small><strong id="cycle"></strong></div><button id="advance">Advance cycle <span>→</span></button></div></div>
-<section class="bench">
-<div class="scope"><div class="rail"><strong id="viewname">Culture overview</strong><span id="scopeInfo"></span></div><div class="field"><canvas id="dish" aria-label="Interactive culture map. Select cells by tapping them or using the specimen list below." tabindex="0"></canvas><div class="legend" id="legend"><i></i> Selected cell</div><button id="back" hidden>← Culture dish</button><div class="tools"><button aria-label="Zoom out" id="minus">−</button><button id="home" aria-label="Fit the whole brood chamber">⌖</button><button aria-label="Zoom in" id="plus">+</button></div></div><div class="rail foot"><span id="hint">Drag to pan · Tap a cell to inspect</span><span id="scale"></span></div></div>
-<aside><div class="rail"><strong>Specimen inspector</strong><span class="light"></span></div><div id="inspector"></div></aside>
-</section>
-<section class="bottom"><div class="listhead"><h2>Culture register</h2><span id="count"></span></div><div id="register"></div></section>
-<section class="log"><h2>Field notes</h2><ol id="events" aria-live="polite"></ol></section>
-</main><dialog id="guide"><h2>Field guide</h2><p>Enter the egg nursery with one cell. Rescue a living egg or recover a wild protein, then breed a cell that can use it in a new way.</p><p><b>Explore.</b> Select a specimen in the brood chamber, then visit its feeding room. Tap an organelle to send your swimmer there and collect nutrients. Each organelle replenishes at the next cycle.</p><p><b>Breed.</b> Spend 3 nutrients to pair two mature cells. Young inherit structures from both parents and can gain or lose one through mutation. Offspring mature after two cycles. Each parent can breed once per cycle.</p><p><b>Protein strands.</b> Strands drift in the head or body. The nursery’s wild lineages can pass on either arrangement. Select an ability in the inspector to follow its strand. Each child inherits at least one active and one passive from its parents. Win the challenge route to bring a wild strand into the breeding pool.</p><p><b>Observe.</b> Advance cycles to grow the culture. Neighbouring mature cells may breed on their own. The dish supports up to 48 cells. Your culture saves on this device.</p><button id="closeGuide">Back to culture</button></dialog>
-<dialog id="trial" aria-labelledby="trialTitle"><div class="eyebrow">CHALLENGE ROUTE</div><h2 id="trialTitle"></h2><p id="trialStats"></p><div id="trialBoard" aria-label="Battle room"></div><p id="trialMessage" aria-live="polite"></p><p id="trialHint"></p><div id="trialActions"></div><button id="trialExit">Retreat</button></dialog>
-<dialog id="nurseryDialog" aria-labelledby="nurseryTitle">
-<div class="roomHead"><div><div id="nurseryMode" class="eyebrow"></div><h2 id="nurseryTitle">The egg nursery</h2></div><small id="nurseryTurn"></small></div>
-<div id="eggClock"></div>
-<div class="roomLayout"><div><div id="nurseryBoard" aria-label="Nursery battle grid"></div><div class="objectKey">◉ Egg　 ● Pearl　 ✶ Shell　 ≈ Skin　 ∿ Protein</div></div>
-<div class="console"><b id="nurseryHealth"></b><small id="nurseryBag"></small>
-<div id="nurserySelection"></div><div id="nurseryActions"></div><div class="nextIntent"><small>NEXT MOVES</small><p id="nurseryIntent"></p></div></div></div>
-<p id="nurseryLog" aria-live="polite"></p>
-<details><summary>How to play</summary><p>Tap a tile, then choose an action. Grab objects from your tile or a neighbour. Escape at the striped pore carrying the egg, or defeat both adults to claim an egg or a wild strand. The egg ticks after every round, even inside a stomach.</p><p>Absorb the loose Spit strand and select a tile in a straight line to throw your cargo. Grazers carry two objects, Skimmers can move two tiles in a line, and Bulwarks can swallow shells safely. A shell deals 3 on impact. A scavenger follows pearls, then the scent of a shed skin. A hatchling inside a stomach nips its carrier each turn. Once released, it attacks wild adults.</p></details><div id="nurseryControls"></div></dialog>
-<script src="proteins.js"></script><script src="culture.js"></script><script src="art.js"></script><script src="trial.js"></script><script src="nursery.js"></script><script src="nursery-ui.js"></script><script src="game.js"></script></body></html>
+  <section class="pond" aria-label="Live cell chamber">
+    <canvas id="pond" tabindex="0" aria-label="Swim with WASD. Aim in your movement direction and press Space to fire, or click a donor."></canvas>
+    <div class="fieldlabel"><span class="lamp"></span> LIVE CULTURE</div>
+    <div id="stick" aria-label="Touch movement joystick"><i></i></div>
+    <div id="readout" role="status"></div>
+  </section>
+  <footer>
+    <div class="genome"><div class="caption">YOUR CELL <b> / </b> <span id="geneCount">0 OF 4 GENES</span></div><div id="genes"></div></div>
+    <div class="help"><span class="desktop"><kbd>W A S D</kbd> swim <span>·</span> Click or <kbd>Space</kbd> to fire</span><span class="mobile">Drag the stick to swim · Tap a cell to fire</span></div>
+  </footer>
+</main>
+<dialog id="manual" aria-labelledby="manualTitle"><small>FREE SWIM</small><h1 id="manualTitle">Harpoon a cell.</h1><p>Swim close to a donor and fire at its membrane. Follow it while the strand travels back. Stretch the tether too far and it snaps.</p><p>Use <b>WASD</b> or the arrow keys to swim. Click to aim and fire, or press <b>Space</b> to fire in your last swim direction. Fire again while attached to release. On a touchscreen, use the thumbstick and tap your target.</p><div id="geneGuide"></div><button id="resume" type="button">Back to the dish</button></dialog>
+<script src="art.js"></script><script src="swim.js"></script><script src="dish.js"></script>
+</body></html>
