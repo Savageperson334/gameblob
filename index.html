@@ -3,22 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111d1b"><title>Gameblob · Free swim</title>
-<link rel="stylesheet" href="swim.css">
+<link rel="stylesheet" href="swim.css?release=outer-1">
 </head>
 <body>
 <header><div class="brand"><i aria-hidden="true">✣</i> GAMEBLOB</div><span class="mode">FREE SWIM</span><button id="guide" type="button">Controls <kbd>?</kbd></button></header>
 <main>
   <section class="pond" aria-label="Live cell chamber">
     <canvas id="pond" tabindex="0" aria-label="Swim with WASD. Aim in your movement direction and press Space to fire, or click a donor."></canvas>
-    <div class="fieldlabel"><span class="lamp"></span> LIVE CULTURE</div>
+    <div class="fieldlabel"><span class="lamp"></span> <span id="region">HOST CELL</span></div>
+    <div class="magnify"><button id="zoomOut" aria-label="Zoom out">−</button><output id="magnification" aria-label="Zoom">100%</output><button id="zoomIn" aria-label="Zoom in">+</button></div>
+    <div id="fightHud" hidden aria-live="polite"></div>
+    <button id="linkAction" hidden></button>
     <div id="stick" aria-label="Touch movement joystick"><i></i></div>
     <div id="readout" role="status"></div>
   </section>
   <footer>
-    <div class="genome"><div class="caption">YOUR CELL <b> / </b> <span id="geneCount">0 OF 4 GENES</span></div><div id="genes"></div></div>
-    <div class="help"><span class="desktop"><kbd>W A S D</kbd> swim <span>·</span> Click or <kbd>Space</kbd> to fire</span><span class="mobile">Drag the stick to swim · Tap a cell to fire</span></div>
+    <div class="genome"><div class="caption">YOUR CELL <b> / </b> <span id="geneCount">0 OF 5 GENES</span></div><div id="genes"></div></div>
+    <div class="help"><span class="desktop"><kbd>W A S D</kbd> swim <span>·</span> Click to hook · <kbd>E</kbd> use tether · Scroll to zoom</span><span class="mobile">Drag the stick to swim · Tap a cell to hook</span></div>
   </footer>
 </main>
-<dialog id="manual" aria-labelledby="manualTitle"><small>FREE SWIM</small><h1 id="manualTitle">Harpoon a cell.</h1><p>Swim close to a donor and fire at its membrane. Follow it while the strand travels back. Stretch the tether too far and it snaps.</p><p>Use <b>WASD</b> or the arrow keys to swim. Click to aim and fire, or press <b>Space</b> to fire in your last swim direction. Fire again while attached to release. On a touchscreen, use the thumbstick and tap your target.</p><div id="geneGuide"></div><button id="resume" type="button">Back to the dish</button></dialog>
-<script src="art.js"></script><script src="swim.js"></script><script src="dish.js"></script>
+<dialog id="manual" aria-labelledby="manualTitle"><small>FREE SWIM</small><h1 id="manualTitle">Harpoon a cell.</h1><p>Swim close to a donor and fire at its membrane. Follow it while the strand travels back. Stretch the tether too far and it snaps.</p><p>Use <b>WASD</b> or the arrow keys to swim. Click to aim and fire, or press <b>Space</b> to fire in your last swim direction. Fire again while attached to release. On a touchscreen, use the thumbstick and tap your target.</p><p>Scroll or use the + and − buttons to zoom. With a donor hooked, press <b>E</b> or tap <b>Reel in</b> to pull yourself closer. Previously copied donors serve as anchors.</p><p>Swim east through the glowing pore to reach the outer fluid. Hook Spinejaw to start a fight. Dodge its marked charge and hold the link to strip one strand at a time. At half charge, <b>E</b> sends an early pulse that stuns it and releases the line. Return through the pore to escape.</p><div id="geneGuide"></div><button id="resume" type="button">Back to the dish</button></dialog>
+<script src="art.js?release=outer-1"></script><script src="swim.js?release=outer-1"></script><script src="outer.js?release=outer-1"></script><script src="dish.js?release=outer-1"></script>
 </body></html>
